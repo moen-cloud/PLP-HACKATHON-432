@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Mood Journal - AI-Powered Emotion Tracker</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Login/Register Screen -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>🌟 Mood Journal</h1>
+                <p>Track your emotions with AI-powered insights</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="app-screen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>🌟 Mood Journal</h1>
+                <div class="user-info">
+                    <span id="user-name">Welcome!</span>
+                    <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Journal Entry Section -->
+            <section class="journal-section">
+                <div class="section-header">
+                    <h2>📝 How are you feeling today?</h2>
+                    <p>Write about your day and let AI analyze your emotions</p>
+                </div>
+                
+                <form id="journal-form" class="journal-form">
+                    <div class="form-group">
+                        <label for="journal-title">Entry Title</label>
+                        <input type="text" id="journal-title" placeholder="Give your entry a title..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="journal-content">Your Thoughts</label>
+                        <textarea id="journal-content" placeholder="Write about your day, feelings, experiences..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>✨ Analyze Emotions</span>
+                    </button>
+                </form>
+
+                <!-- Emotion Analysis Results -->
+                <div id="emotion-results" class="emotion-results hidden">
+                    <h3>🧠 AI Emotion Analysis</h3>
+                    <div class="emotion-scores">
+                        <div class="emotion-item">
+                            <span class="emotion-label">😊 Happiness</span>
+                            <div class="emotion-bar">
+                                <div class="emotion-fill" id="happiness-fill"></div>
+                            </div>
+                            <span class="emotion-percent" id="happiness-percent">0%</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-label">😢 Sadness</span>
+                            <div class="emotion-bar">
+                                <div class="emotion-fill" id="sadness-fill"></div>
+                            </div>
+                            <span class="emotion-percent" id="sadness-percent">0%</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-label">😠 Anger</span>
+                            <div class="emotion-bar">
+                                <div class="emotion-fill" id="anger-fill"></div>
+                            </div>
+                            <span class="emotion-percent" id="anger-percent">0%</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-label">😰 Fear</span>
+                            <div class="emotion-bar">
+                                <div class="emotion-fill" id="fear-fill"></div>
+                            </div>
+                            <span class="emotion-percent" id="fear-percent">0%</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-label">🎉 Excitement</span>
+                            <div class="emotion-bar">
+                                <div class="emotion-fill" id="excitement-fill"></div>
+                            </div>
+                            <span class="emotion-percent" id="excitement-percent">0%</span>
+                        </div>
+                    </div>
+                    <div class="dominant-emotion">
+                        <h4 id="dominant-emotion-text">Dominant Emotion: <span id="dominant-emotion-name">-</span></h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mood Trends Section -->
+            <section class="trends-section">
+                <div class="section-header">
+                    <h2>📊 Your Mood Trends</h2>
+                    <p>Track your emotional journey over time</p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="mood-chart"></canvas>
+                </div>
+                
+                <div class="trend-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Entries</span>
+                        <span class="stat-value" id="total-entries">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Average Happiness</span>
+                        <span class="stat-value" id="avg-happiness">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Most Common Emotion</span>
+                        <span class="stat-value" id="common-emotion">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Entries -->
+            <section class="entries-section">
+                <div class="section-header">
+                    <h2>📚 Recent Entries</h2>
+                    <p>Your emotional journey</p>
+                </div>
+                
+                <div id="recent-entries" class="entries-list">
+                    <div class="no-entries">
+                        <p>No entries yet. Start writing to track your mood!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./auth.js"></script>
+    <script src="./mood-analyzer.js"></script>
+    <script src="./chart-handler.js"></script>
+    <script src="./data-manager.js"></script>
+    <script src="./script.js"></script>
+</body>
+
+</html>
